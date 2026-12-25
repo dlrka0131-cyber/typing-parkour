@@ -217,7 +217,7 @@ ride = { b, i: 0, n: 6, end: false, fly: 0, part: Draw.BIRD.map(q => ({ g: 0, le
   function setSecs(v) { secs = clamp(v, MIN, MAX); try { localStorage.setItem('wp.secs', secs); } catch {} hud(); }
   $('less').onclick = () => setSecs(secs - 1); $('more').onclick = () => setSecs(secs + 1);
   $('sound').onclick = e => { Sound.wake(); e.target.textContent = Sound.toggle() ? '소리 켜짐' : '소리 꺼짐'; };
-  $('again').onclick = () => toMap();
+  $('again').onclick = $('home').onclick = () => toMap();
   cv.addEventListener('click', e => { if (mode === 'map') { Sound.wake(); const s = Math.min(innerHeight / 720, innerWidth / 1000); WorldMap.click(e.clientX / s, e.clientY / s, innerWidth / s, innerHeight / s); } });
 
   /* ── 지도와 단계 오가기 ── */

@@ -6,7 +6,7 @@ html,body{height:100%;overflow:hidden;background:#2f6f86;color:var(--ink);font-f
 #view{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
-#progress{position:fixed;left:28px;top:30px;width:min(40vw,520px);height:30px}
+#progress{position:fixed;left:176px;top:30px;width:min(40vw,520px,100vw - 680px);height:30px}
 #rail{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:4px;background:rgba(23,51,63,.38);box-shadow:0 0 0 2px rgba(255,248,230,.4)}
 #done{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--paper);transition:width .3s}
 #rail .peg{position:absolute;bottom:4px;width:3px;height:22px;margin-left:-1px;background:var(--ink)}
@@ -16,9 +16,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #tools{position:fixed;right:24px;top:20px;display:flex;gap:12px;font-size:20px}
 #timer,#sound{height:48px;border-radius:10px;background:rgba(255,248,230,.9);display:flex;align-items:center}
 #timer{padding:0 6px 0 18px;gap:4px}
-#back{position:fixed;left:24px;top:20px;height:48px;padding:0 20px 0 12px;display:flex;align-items:center;gap:6px;border-radius:10px;background:rgba(255,248,230,.9);font-size:20px;color:var(--ink);text-decoration:none}
-#back:hover{background:#fff}
-#back svg{width:22px;height:22px}
+#back,#home{position:fixed;left:24px;top:20px;height:48px;padding:0 20px 0 12px;display:flex;align-items:center;gap:6px;border-radius:10px;background:rgba(255,248,230,.9);font-size:20px;color:var(--ink);text-decoration:none}
+#home{z-index:1}   /* 잠깐 멈춤 화면에서도 눌린다 */
+#back:hover,#home:hover{background:#fff}
+#back svg,#home svg{width:22px;height:22px}
 #timer .name{margin-right:8px}
 #timer button{width:38px;height:38px;border-radius:7px;font-size:15px}
 #timer button b{font-family:"Malgun Gothic",sans-serif}
@@ -28,7 +29,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 #guide{position:fixed;left:0;right:0;top:calc(36vh);text-align:center;font-size:clamp(20px,3.5vh,34px);color:var(--ink);transition:opacity .25s;pointer-events:none}
 #guide.gone{opacity:0}
-body.map #progress,body:not(.map) #back{display:none}
+body.map #progress,body.map #home,body:not(.map) #back{display:none}
 body.map #guide{top:auto;bottom:2.6vh}
 #guide.event.side{left:54vw;top:17vh}
 #guide.event{top:10.5vh;color:var(--paper);text-shadow:0 2px 0 rgba(15,28,71,.55),0 0 14px rgba(15,28,71,.6)}
